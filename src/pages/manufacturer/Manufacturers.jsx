@@ -105,7 +105,7 @@ useEffect(() => {
         <Table>
           <TableHeader>
             <TableRow>
-             <TableHead>Manufacturer Id</TableHead>
+             {/* <TableHead>Manufacturer Id</TableHead> */}
               <TableHead>Manufacturer Name</TableHead>
               <TableHead>Contact Info</TableHead>
               <TableHead>Mobile Number</TableHead>
@@ -123,7 +123,7 @@ useEffect(() => {
           ):  manufacturers.length > 0 ? (
        manufacturers.map((manufacturer) => (
       <TableRow key={manufacturer.id || manufacturer.manufacturerName} className="hover:bg-gray-100">
-        <TableCell>{manufacturer.id || 'N/A'}</TableCell>
+        {/* <TableCell>{manufacturer.id || 'N/A'}</TableCell> */}
         <TableCell className="font-medium">{manufacturer.manufacturerName}</TableCell>
         <TableCell>{manufacturer.contactInfo}</TableCell>
         <TableCell>{manufacturer.mobileNumber || 'N/A'}</TableCell>

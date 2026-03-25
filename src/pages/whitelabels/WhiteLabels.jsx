@@ -36,10 +36,10 @@ const WhiteLabels = () => {
   const navigate = useNavigate();
   const searchTimeoutRef = useRef(null);
   const columns = [
-    {
-      accessorKey: "orgId",
-      header: "Organization Id",
-    },
+    // {
+    //   accessorKey: "orgId",
+    //   header: "Organization Ijjjjd",
+    // },
     {
       accessorKey: "orgName",
       header: "Organization Name",
@@ -168,6 +168,8 @@ const fetchWhiteLabels = useCallback(async (searchValue = '') => {
 }, [dispatch, currentPage, pageSize, toast]);
 
 useEffect(() => {
+  setLoading(true);
+
   if (searchTimeoutRef.current) {
     clearTimeout(searchTimeoutRef.current);
   }
@@ -179,9 +181,11 @@ useEffect(() => {
   return () => clearTimeout(searchTimeoutRef.current);
 }, [globalFilter, fetchWhiteLabels]);
 
+
+//prasad removed the globalfilter dependency for search loading for every letter remaining all tested working fine 
  useEffect(() => {
   fetchWhiteLabels(globalFilter);
-}, [currentPage, pageSize, globalFilter, fetchWhiteLabels]);
+}, [currentPage, pageSize, fetchWhiteLabels]);
 
  useEffect(() => {
   const enrichedData = Array.isArray(list) 
@@ -559,3 +563,5 @@ const handleAddWhiteLabel = async (e) => {
   );
 };
 export default WhiteLabels
+
+//WhiteLabels.jsx

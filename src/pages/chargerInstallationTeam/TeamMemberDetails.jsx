@@ -72,6 +72,7 @@ const TeamMemberDetails = () => {
   const [assigningTaskLoading, setAssigningTaskLoading] = useState(false);
   const [isAssignTaskDialogOpen, setIsAssignTaskDialogOpen] = useState(false);
   const { currentTeam, loading, error } = useSelector(state => state.chargerInstallation);  
+  const [statusLoading, setStatusLoading] = useState(false);
   const { 
     tasksByEmployee, 
     loading: tasksLoading, 
@@ -90,6 +91,7 @@ const TeamMemberDetails = () => {
   
   const [statusDropdownOpen, setStatusDropdownOpen] = useState(false);
   const [employeeStatus, setEmployeeStatus] = useState("");
+
 
   const handleBackToTasks = () => {
   setViewingTaskNotes(false);
@@ -147,6 +149,7 @@ useEffect(() => {
 }, [currentTeam]);
 
 const handleEmployeeStatusChange = async (newStatus) => {
+  setStatusLoading(true);
   try {
     const payload = {
       username: currentTeam.username || '',
@@ -160,7 +163,7 @@ const handleEmployeeStatusChange = async (newStatus) => {
         : null,
     };
     console.log("Payload sent to update team:", payload);
-await dispatch(
+    await dispatch(
       editTeam({
         id,
         teamData: {
@@ -187,6 +190,9 @@ await dispatch(
       description: error.message || "Failed to update status",
       variant: "destructive",
     });
+  }
+  finally{
+        setStatusLoading(false);
   }
 };
 
@@ -386,6 +392,7 @@ const getPriorityClasses = (priority) => {
 };
 
   const handleStatusChange = async (taskId, newStatus) => {
+     
     try {
       const result = await dispatch(updateTaskStatus({ taskId, status: newStatus })).unwrap();
       
@@ -489,8 +496,16 @@ const getPriorityClasses = (priority) => {
         className={`flex items-center px-4 py-1.5 border rounded-full transition whitespace-nowrap
           ${getStatusClasses(employeeStatus)}`}
         onClick={() => setStatusDropdownOpen(prev => !prev)}
+        disabled={statusLoading}
       >
-        {normalizeStatus(employeeStatus)}
+        {statusLoading ? (
+          <>
+            <ReloadIcon className="mr-2 h-4 w-4 animate-spin" />
+            Updating...
+          </>
+        ) : (
+          normalizeStatus(employeeStatus)
+        )}
         {statusDropdownOpen ? (
           <ChevronUp className="ml-2 h-4 w-4 flex-shrink-0" />
         ) : (
